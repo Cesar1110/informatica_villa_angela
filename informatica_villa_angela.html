@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INFORMATICA VILLA ANGELA - Soporte Técnico & Servicios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-500 selection:text-white min-h-screen flex flex-col">
+
+    <!-- Navbar / Encabezado -->
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <i class="fa-solid fa-microchip text-slate-950 text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-white via-blue-100 to-cyan-300 bg-clip-text text-transparent">
+                        INFORMATICA VILLA ANGELA
+                    </h1>
+                    <p class="text-[11px] text-slate-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Chaco, Argentina • Soporte & Guías
+                    </p>
+                </div>
+            </div>
+
+            <a href="#whatsapp-soporte" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 active:scale-95">
+                <i class="fa-brands fa-whatsapp text-base sm:text-lg"></i>
+                <span class="hidden sm:inline">Soporte Técnico</span>
+                <span class="sm:hidden">WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-slate-800/60">
+        <!-- Decoración de fondo -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-64 bg-blue-600/15 blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-cyan-400 text-xs font-medium mb-5">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+                <span>Centro Integral de Soluciones Informáticas</span>
+            </div>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+                Todo sobre <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Mantenimiento, Sistemas y Seguridad</span> para tu PC
+            </h2>
+            <p class="mt-4 text-slate-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                Explorá nuestras guías técnicas detalladas sobre instalación de sistemas operativos, copias de seguridad, optimización de hardware o solicitá asistencia técnica directa en Villa Ángela.
+            </p>
+
+            <!-- Buscador Rápido y Filtros -->
+            <div class="mt-8 max-w-xl mx-auto">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Buscar tema: Windows 11, Backup, Pasta térmica, Drivers..." 
+                        class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all"
+                    >
+                </div>
+            </div>
+
+            <!-- Botones de Categorías -->
+            <div id="categoryFilters" class="mt-6 flex flex-wrap items-center justify-center gap-2">
+                <button data-cat="todos" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-blue-600 text-white shadow-md shadow-blue-600/25 transition-all">
+                    Todos los temas
+                </button>
+                <button data-cat="sistemas" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                    Sistemas Operativos
+                </button>
+                <button data-cat="backup" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                    Backup y Datos
+                </button>
+                <button data-cat="mantenimiento" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                    Mantenimiento PC
+                </button>
+                <button data-cat="software" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800 transition-all">
+                    Software y Seguridad
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal: Tarjetas de Conocimiento Informático -->
+    <main class="flex-grow max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-blue-400"></i>
+                <span>Base de Conocimientos Técnicos</span>
+            </h3>
+            <span id="resultsCount" class="text-xs text-slate-400 bg-slate-900 px-3 py-1 rounded-full border border-slate-800">
+                Mostrando 6 guías
+            </span>
+        </div>
+
+        <!-- Grid de Tarjetas -->
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Las tarjetas se renderizan dinámicamente con JS para permitir filtros, búsqueda y vista detallada -->
+        </div>
+
+        <!-- Mensaje si no hay resultados -->
+        <div id="emptyState" class="hidden text-center py-12 bg-slate-900/50 rounded-2xl border border-slate-800">
+            <i class="fa-solid fa-folder-open text-4xl text-slate-600 mb-3"></i>
+            <p class="text-slate-300 font-medium">No encontramos guías con ese término.</p>
+            <p class="text-slate-500 text-sm mt-1">Probá buscando con otra palabra o escribinos directamente por WhatsApp.</p>
+        </div>
+
+        <!-- Checklist Interactivo de Mantenimiento Preventivo -->
+        <section class="mt-16 bg-gradient-to-br from-slate-900 to-slate-900/60 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-cyan-400">Herramienta Interactiva</span>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white mt-1">Checklist de Salud de tu PC</h3>
+                    <p class="text-sm text-slate-400 mt-1">Marcá las tareas que ya realizaste en tu equipo para evaluar su estado actual.</p>
+                </div>
+                <div class="bg-slate-950 px-5 py-3 rounded-2xl border border-slate-800 flex items-center gap-4">
+                    <div>
+                        <p class="text-xs text-slate-400">Estado del equipo</p>
+                        <p id="healthStatusText" class="text-sm font-bold text-amber-400">Requiere atención (0%)</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-full bg-slate-900 border-2 border-blue-500/40 flex items-center justify-center font-bold text-sm text-white" id="healthPercent">
+                        0%
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6" id="checklistContainer">
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-blue-500/40 cursor-pointer transition-all">
+                    <input type="checkbox" class="health-check mt-1 w-4 h-4 rounded accent-blue-500">
+                    <div>
+                        <span class="text-sm font-medium text-slate-200 block">Copia de seguridad reciente (Backup)</span>
+                        <span class="text-xs text-slate-500">Archivos importantes respaldados en nube o disco externo.</span>
+                    </div>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-blue-500/40 cursor-pointer transition-all">
+                    <input type="checkbox" class="health-check mt-1 w-4 h-4 rounded accent-blue-500">
+                    <div>
+                        <span class="text-sm font-medium text-slate-200 block">Limpieza física interna y cambio de pasta térmica</span>
+                        <span class="text-xs text-slate-500">Realizado en los últimos 6 a 12 meses para evitar sobrecalentamiento.</span>
+                    </div>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-blue-500/40 cursor-pointer transition-all">
+                    <input type="checkbox" class="health-check mt-1 w-4 h-4 rounded accent-blue-500">
+                    <div>
+                        <span class="text-sm font-medium text-slate-200 block">Sistema Operativo y Drivers actualizados</span>
+                        <span class="text-xs text-slate-500">Parches de seguridad de Windows/Linux y controladores al día.</span>
+                    </div>
+                </label>
+                <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-950/60 border border-slate-800/80 hover:border-blue-500/40 cursor-pointer transition-all">
+                    <input type="checkbox" class="health-check mt-1 w-4 h-4 rounded accent-blue-500">
+                    <div>
+                        <span class="text-sm font-medium text-slate-200 block">Espacio libre en disco SSD/HDD (>20%)</span>
+                        <span class="text-xs text-slate-500">Evita lentitud general y bloqueos en actualizaciones.</span>
+                    </div>
+                </label>
+            </div>
+        </section>
+
+        <!-- Módulo de Soporte Técnico por WhatsApp -->
+        <section id="whatsapp-soporte" class="mt-16 scroll-mt-24">
+            <div class="bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-950 border border-emerald-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <!-- Columna Izquierda: Info -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>Atención Directa en Villa Ángela</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                            ¿Necesitás Soporte Técnico para tu PC o Notebook?
+                        </h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Armá tu consulta en segundos seleccionando el servicio que necesitás. Generamos automáticamente el mensaje listo para enviarnos por WhatsApp sin vueltas.
+                        </p>
+
+                        <div class="pt-2 space-y-2.5 text-xs sm:text-sm text-slate-300">
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                                <span>Diagnóstico rápido y presupuesto sin cargo</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                                <span>Respaldo seguro de tus fotos y documentos</span>
+                            </div>
+                            <div class="flex items-center gap-2.5">
+                                <i class="fa-solid fa-check-circle text-emerald-400"></i>
+                                <span>Soporte presencial en Villa Ángela y remoto</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Formulario Generador de WhatsApp -->
+                    <div class="lg:col-span-7 bg-slate-950/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                        <form id="whatsappForm" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="clientName" class="block text-xs font-medium text-slate-400 mb-1.5">Tu Nombre *</label>
+                                    <input type="text" id="clientName" required placeholder="Ej: Juan Pérez" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                </div>
+                                <div>
+                                    <label for="deviceType" class="block text-xs font-medium text-slate-400 mb-1.5">Tipo de Equipo</label>
+                                    <select id="deviceType" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                        <option value="Notebook / Laptop">Notebook / Laptop</option>
+                                        <option value="PC de Escritorio">PC de Escritorio</option>
+                                        <option value="All-in-One">All-in-One</option>
+                                        <option value="Otro equipo">Otro equipo</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="serviceType" class="block text-xs font-medium text-slate-400 mb-1.5">Servicio Requerido</label>
+                                    <select id="serviceType" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                        <option value="Instalación de Sistema Operativo (Windows / Linux)">Instalación de Sistema Operativo</option>
+                                        <option value="Backup y Recuperación de Datos">Backup y Recuperación de Datos</option>
+                                        <option value="Mantenimiento Preventivo y Limpieza">Mantenimiento y Limpieza Física</option>
+                                        <option value="Actualización de Software y Drivers">Actualización de Software / Drivers</option>
+                                        <option value="Eliminación de Virus y Optimización">Eliminación de Virus / PC Lenta</option>
+                                        <option value="Instalación de Disco SSD / Memoria RAM">Mejora de Hardware (SSD / RAM)</option>
+                                        <option value="Otro problema técnico">Otro problema técnico</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="urgencyLevel" class="block text-xs font-medium text-slate-400 mb-1.5">Modalidad / Urgencia</label>
+                                    <select id="urgencyLevel" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500">
+                                        <option value="Normal (Coordino turno)">Normal (Coordino turno)</option>
+                                        <option value="Urgente (Lo necesito hoy)">Urgente (Lo necesito hoy)</option>
+                                        <option value="Asistencia Remota">Asistencia Remota</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="problemDetail" class="block text-xs font-medium text-slate-400 mb-1.5">Detalle adicional del problema (opcional)</label>
+                                <textarea id="problemDetail" rows="2" placeholder="Ej: La notebook tarda mucho en prender y necesito guardar mis fotos antes de formatear..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-emerald-500"></textarea>
+                            </div>
+
+                            <!-- Vista previa del mensaje -->
+                            <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-800">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Vista previa del mensaje WhatsApp:</span>
+                                    <button type="button" id="copyMsgBtn" class="text-xs text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+                                        <i class="fa-regular fa-copy"></i> Copiar texto
+                                    </button>
+                                </div>
+                                <p id="messagePreview" class="text-xs text-slate-300 italic whitespace-pre-line leading-relaxed"></p>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                                <button type="submit" class="flex-1 py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-lg shadow-emerald-500/25 active:scale-[0.99]">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    <span>Enviar Consulta por WhatsApp</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-8 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-laptop-code text-blue-400 text-base"></i>
+                <span class="font-bold text-slate-200">INFORMATICA VILLA ANGELA</span>
+                <span>• Chaco, Argentina</span>
+            </div>
+            <p>Instalación de Sistemas • Backup • Mantenimiento Integral • Soporte Técnico</p>
+        </div>
+    </footer>
+
+    <!-- Modal para leer la Guía Completa -->
+    <div id="guideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-fade-in">
+            <!-- Modal Header -->
+            <div class="p-5 sm:p-6 border-b border-slate-800 flex items-start justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div id="modalIconBox" class="w-11 h-11 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-laptop"></i>
+                    </div>
+                    <div>
+                        <span id="modalCategory" class="text-[11px] font-semibold uppercase tracking-wider text-cyan-400">Categoría</span>
+                        <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-white">Título de la guía</h3>
+                    </div>
+                </div>
+                <button id="closeModalBtn" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modalContent" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-300 leading-relaxed">
+                <!-- Contenido inyectado por JS -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 sm:p-5 border-t border-slate-800 bg-slate-950/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">¿Preferís que un técnico lo haga por vos?</span>
+                <button id="modalWhatsappBtn" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>Pedir este servicio por WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación Toast (en lugar de alert) -->
+    <div id="toastBox" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-800 border border-slate-700 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+            <span id="toastMessage">Mensaje copiado al portapapeles</span>
+        </div>
+    </div>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // Número de WhatsApp configurable de INFORMATICA VILLA ANGELA (Formato internacional sin +)
+        // Nota: Característica de Villa Ángela, Chaco es 3735. Podés editar este número cuando quieras.
+        const WHATSAPP_NUMBER = "5493735000000";
+
+        // Base de datos de artículos / guías técnicas
+        const guidesData = [
+            {
+                id: 1,
+                category: "sistemas",
+                categoryLabel: "Sistemas Operativos",
+                title: "Instalación Limpia de Windows 10 / 11",
+                icon: "fa-brands fa-windows",
+                color: "blue",
+                summary: "Cómo preparar un pendrive booteable, configurar BIOS/UEFI, particionar discos GPT y dejar el sistema optimizado desde cero.",
+                serviceMatch: "Instalación de Sistema Operativo (Windows / Linux)",
+                steps: [
+                    "<strong>1. Respaldo previo:</strong> Antes de formatear, asegurate de copiar Carpetas de Usuario (Escritorio, Documentos, Imágenes, Descargas) en una unidad externa.",
+                    "<strong>2. Creación de medio de instalación:</strong> Utilizá la herramienta oficial Media Creation Tool o Rufus con una imagen ISO original en un pendrive de al menos 8 GB (esquema GPT para UEFI).",
+                    "<strong>3. Arranque desde USB:</strong> Ingresá al Boot Menu (F8, F11, F12 o ESC según la placa madre) y seleccioná el pendrive en modo UEFI.",
+                    "<strong>4. Particionado y formato:</strong> Eliminá las particiones del sistema anterior en el disco principal (preferentemente SSD) y dejá que el instalador cree las particiones nuevas.",
+                    "<strong>5. Post-instalación:</strong> Ejecutá Windows Update, instalá los drivers oficiales del chipset/video y activá el sistema."
+                ],
+                tip: "Recomendamos instalar siempre el Sistema Operativo en una unidad de estado sólido (SSD o NVMe) para multiplicar hasta 5 veces la velocidad de arranque."
+            },
+            {
+                id: 2,
+                category: "backup",
+                categoryLabel: "Backup y Datos",
+                title: "Estrategia de Backup 3-2-1 y Respaldo Seguro",
+                icon: "fa-solid fa-cloud-arrow-up",
+                color: "cyan",
+                summary: "Protegé tus fotos familiares, documentos contables y proyectos contra fallos de disco, cortes de luz o ransomware.",
+                serviceMatch: "Backup y Recuperación de Datos",
+                steps: [
+                    "<strong>Regla 3-2-1:</strong> Mantené 3 copias de tus datos importantes, almacenadas en 2 soportes distintos (ej. PC + Disco Externo) y 1 copia fuera de casa (Nube).",
+                    "<strong>Backup Local Automatizado:</strong> Configurá el Historial de Archivos de Windows o herramientas como Cobian Reflector para respaldar carpetas críticas semanalmente.",
+                    "<strong>Almacenamiento en la Nube:</strong> Sincronizá documentos esenciales en Google Drive, OneDrive o Dropbox con verificación en dos pasos activada.",
+                    "<strong>Clonación de Sistema:</strong> Si tenés programas complejos configurados, creá una imagen completa del disco con Macrium Reflect o Clonezilla."
+                ],
+                tip: "Nunca guardes tus únicos archivos importantes en el Escritorio sin respaldo: si el sistema falla, recuperarlos requiere intervención técnica."
+            },
+            {
+                id: 3,
+                category: "mantenimiento",
+                categoryLabel: "Mantenimiento PC",
+                title: "Mantenimiento Preventivo y Pasta Térmica",
+                icon: "fa-solid fa-fan",
+                color: "amber",
+                summary: "Evitá el sobrecalentamiento, ruidos molestos en ventiladores y apagados repentinos mediante limpieza interna profesional.",
+                serviceMatch: "Mantenimiento Preventivo y Limpieza",
+                steps: [
+                    "<strong>Limpieza de polvo:</strong> Uso de aire comprimido y brochas antiestáticas para liberar disipadores, coolers y rejillas de ventilación obstruidas.",
+                    "<strong>Renovación de pasta térmica:</strong> Limpieza del compuesto seco con alcohol isopropílico y aplicación de pasta térmica de alta conductividad en CPU y GPU.",
+                    "<strong>Revisión de almacenamiento (SMART):</strong> Diagnóstico del estado de salud y vida útil restante de discos rígidos y SSD con CrystalDiskInfo.",
+                    "<strong>Control de voltajes y temperaturas:</strong> Pruebas de estrés para verificar que el procesador trabaje dentro de rangos térmicos seguros."
+                ],
+                tip: "En zonas cálidas como Villa Ángela, se recomienda realizar mantenimiento físico cada 6 a 12 meses para prolongar la vida útil de tu notebook o PC."
+            },
+            {
+                id: 4,
+                category: "software",
+                categoryLabel: "Software y Seguridad",
+                title: "Actualización de Software, Drivers y Seguridad",
+                icon: "fa-solid fa-shield-halved",
+                color: "emerald",
+                summary: "Mantené tus controladores estables, navegadores seguros y programas esenciales al día sin instalar basura publicitaria.",
+                serviceMatch: "Actualización de Software y Drivers",
+                steps: [
+                    "<strong>Drivers oficiales:</strong> Descargá controladores de placa de video (NVIDIA, AMD, Intel) y placa madre únicamente desde el sitio del fabricante.",
+                    "<strong>Parches de seguridad:</strong> Mantené activas las actualizaciones críticas del sistema operativo para cerrar vulnerabilidades.",
+                    "<strong>Paquete esencial de programas:</strong> Navegadores actualizados, suite ofimática (Office / LibreOffice), lector PDF, descompresor (7-Zip) y códecs multimedia.",
+                    "<strong>Protección Antimalware:</strong> Configuración óptima de Windows Defender + bloqueador de anuncios maliciosos en el navegador."
+                ],
+                tip: "Evitá descargar programas 'activadores' o cracks de sitios dudosos; son la principal puerta de entrada de troyanos y robo de contraseñas."
+            },
+            {
+                id: 5,
+                category: "mantenimiento",
+                categoryLabel: "Mantenimiento PC",
+                title: "Optimización y Aceleración de Equipos Lentos",
+                icon: "fa-solid fa-gauge-high",
+                color: "purple",
+                summary: "Diagnóstico de cuellos de botella: cómo darle nueva vida a una notebook o PC antigua con ajustes y mejoras clave.",
+                serviceMatch: "Instalación de Disco SSD / Memoria RAM",
+                steps: [
+                    "<strong>Programas al inicio:</strong> Desactivá aplicaciones innecesarias que arrancan junto con Windows desde el Administrador de Tareas.",
+                    "<strong>Limpieza de archivos temporales:</strong> Eliminación de caché acumulada, archivos residuales de actualizaciones y telemetría innecesaria.",
+                    "<strong>Actualización a SSD:</strong> Reemplazar un disco mecánico (HDD) por un SSD SATA o NVMe es la mejora más rentable que existe.",
+                    "<strong>Ampliación de Memoria RAM:</strong> Pasar de 4 GB a 8 GB o 16 GB elimina los tirones al tener múltiples pestañas abiertas."
+                ],
+                tip: "Si tu disco marca 100% de uso constante en el Administrador de Tareas, es señal clara de que necesitás migrar a un SSD."
+            },
+            {
+                id: 6,
+                category: "sistemas",
+                categoryLabel: "Sistemas Operativos",
+                title: "Linux y Sistemas Livianos para Equipos Antiguos",
+                icon: "fa-brands fa-linux",
+                color: "rose",
+                summary: "Alternativas rápidas, gratuitas y libres de virus como Linux Mint o Zorin OS para computadoras con pocos recursos.",
+                serviceMatch: "Instalación de Sistema Operativo (Windows / Linux)",
+                steps: [
+                    "<strong>Elección de distribución:</strong> Linux Mint (XFCE/Cinnamon) o Zorin OS ofrecen una interfaz muy familiar para usuarios de Windows.",
+                    "<strong>Bajo consumo de recursos:</strong> Funcionan con fluidez incluso en equipos con 4 GB de RAM y procesadores de generaciones anteriores.",
+                    "<strong>Software incluido:</strong> Vienen listos con suite de oficina compatible con Word/Excel, navegador, reproductor multimedia y tienda de apps.",
+                    "<strong>Modo Dual-Boot:</strong> Posibilidad de conservar Windows y tener Linux instalado en paralelo para elegir al encender."
+                ],
+                tip: "Ideal para equipos destinados a estudio, navegación web, trámites online y trabajo administrativo."
+            }
+        ];
+
+        // Referencias DOM
+        const cardsGrid = document.getElementById('cardsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const resultsCount = document.getElementById('resultsCount');
+        const emptyState = document.getElementById('emptyState');
+
+        // Modal refs
+        const guideModal = document.getElementById('guideModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalIconBox = document.getElementById('modalIconBox');
+        const modalContent = document.getElementById('modalContent');
+        const modalWhatsappBtn = document.getElementById('modalWhatsappBtn');
+
+        // WhatsApp Form refs
+        const whatsappForm = document.getElementById('whatsappForm');
+        const clientName = document.getElementById('clientName');
+        const deviceType = document.getElementById('deviceType');
+        const serviceType = document.getElementById('serviceType');
+        const urgencyLevel = document.getElementById('urgencyLevel');
+        const problemDetail = document.getElementById('problemDetail');
+        const messagePreview = document.getElementById('messagePreview');
+        const copyMsgBtn = document.getElementById('copyMsgBtn');
+
+        let currentCategory = 'todos';
+        let currentSearch = '';
+        let activeGuideService = '';
+
+        // Mapa de colores para tarjetas
+        const colorStyles = {
+            blue: "bg-blue-500/15 text-blue-400 border-blue-500/20",
+            cyan: "bg-cyan-500/15 text-cyan-400 border-cyan-500/20",
+            amber: "bg-amber-500/15 text-amber-400 border-amber-500/20",
+            emerald: "bg-emerald-500/15 text-emerald-400 border-emerald-500/20",
+            purple: "bg-purple-500/15 text-purple-400 border-purple-500/20",
+            rose: "bg-rose-500/15 text-rose-400 border-rose-500/20"
+        };
+
+        // Renderizar tarjetas filtradas
+        function renderGuides() {
+            const filtered = guidesData.filter(item => {
+                const matchCat = currentCategory === 'todos' || item.category === currentCategory;
+                const query = currentSearch.toLowerCase().trim();
+                const matchText = !query || 
+                    item.title.toLowerCase().includes(query) || 
+                    item.summary.toLowerCase().includes(query) ||
+                    item.categoryLabel.toLowerCase().includes(query) ||
+                    item.steps.some(step => step.toLowerCase().includes(query));
+                return matchCat && matchText;
+            });
+
+            resultsCount.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'guía' : 'guías'}`;
+
+            if (filtered.length === 0) {
+                cardsGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            cardsGrid.innerHTML = filtered.map(guide => `
+                <article class="group bg-slate-900/80 hover:bg-slate-900 border border-slate-800 hover:border-blue-500/40 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 shadow-lg hover:shadow-blue-950/30">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div class="w-11 h-11 rounded-xl border ${colorStyles[guide.color]} flex items-center justify-center text-lg">
+                                <i class="${guide.icon}"></i>
+                            </div>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-950 text-slate-400 border border-slate-800">
+                                ${guide.categoryLabel}
+                            </span>
+                        </div>
+                        <h4 class="text-lg font-bold text-white group-hover:text-blue-400 transition-colors leading-snug">
+                            ${guide.title}
+                        </h4>
+                        <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">
+                            ${guide.summary}
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                        <button onclick="openGuideModal(${guide.id})" class="text-xs font-semibold text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 py-1.5">
+                            <span>Ver guía paso a paso</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                        <button onclick="selectServiceAndScroll('${guide.serviceMatch}')" title="Consultar este servicio por WhatsApp" class="w-8 h-8 rounded-lg bg-emerald-500/10 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Abrir Modal con detalles técnicos
+        window.openGuideModal = function(id) {
+            const guide = guidesData.find(g => g.id === id);
+            if (!guide) return;
+
+            activeGuideService = guide.serviceMatch;
+            modalCategory.textContent = guide.categoryLabel;
+            modalTitle.textContent = guide.title;
+            modalIconBox.className = `w-11 h-11 rounded-2xl border ${colorStyles[guide.color]} flex items-center justify-center text-xl`;
+            modalIconBox.innerHTML = `<i class="${guide.icon}"></i>`;
+
+            modalContent.innerHTML = `
+                <p class="text-slate-300 font-medium">${guide.summary}</p>
+                <div class="space-y-3 mt-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Procedimiento Técnico Recomendado:</h4>
+                    <ul class="space-y-2.5">
+                        ${guide.steps.map(step => `
+                            <li class="p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 text-slate-300 text-xs sm:text-sm leading-relaxed">
+                                ${step}
+                            </li>
+                        `).join('')}
+                    </ul>
+                </div>
+                <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/25 flex items-start gap-3 mt-4">
+                    <i class="fa-solid fa-lightbulb text-amber-400 mt-0.5"></i>
+                    <p class="text-xs sm:text-sm text-blue-100"><strong>Consejo de Informática Villa Ángela:</strong> ${guide.tip}</p>
+                </div>
+            `;
+
+            guideModal.classList.remove('hidden');
+            guideModal.classList.add('flex');
+        };
+
+        function closeGuideModal() {
+            guideModal.classList.add('hidden');
+            guideModal.classList.remove('flex');
+        }
+
+        closeModalBtn.addEventListener('click', closeGuideModal);
+        guideModal.addEventListener('click', (e) => {
+            if (e.target === guideModal) closeGuideModal();
+        });
+
+        modalWhatsappBtn.addEventListener('click', () => {
+            closeGuideModal();
+            selectServiceAndScroll(activeGuideService);
+        });
+
+        // Seleccionar servicio automáticamente y bajar al formulario de WhatsApp
+        window.selectServiceAndScroll = function(serviceName) {
+            for (let i = 0; i < serviceType.options.length; i++) {
+                if (serviceType.options[i].value === serviceName) {
+                    serviceType.selectedIndex = i;
+                    break;
+                }
+            }
+            updateMessagePreview();
+            const target = document.getElementById('whatsapp-soporte');
+            target.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => clientName.focus(), 500);
+        };
+
+        // Filtros de categoría
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-600/25');
+                    b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                });
+                btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+                btn.classList.add('bg-blue-600', 'text-white', 'shadow-md', 'shadow-blue-600/25');
+
+                currentCategory = btn.dataset.cat;
+                renderGuides();
+            });
+        });
+
+        // Buscador en tiempo real
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            renderGuides();
+        });
+
+        // Lógica del Checklist de Salud de PC
+        const healthChecks = document.querySelectorAll('.health-check');
+        const healthPercent = document.getElementById('healthPercent');
+        const healthStatusText = document.getElementById('healthStatusText');
+
+        function updateHealthScore() {
+            const total = healthChecks.length;
+            const checked = Array.from(healthChecks).filter(c => c.checked).length;
+            const pct = Math.round((checked / total) * 100);
+
+            healthPercent.textContent = `${pct}%`;
+
+            if (pct === 100) {
+                healthStatusText.textContent = "Óptimo y Protegido (100%)";
+                healthStatusText.className = "text-sm font-bold text-emerald-400";
+            } else if (pct >= 50) {
+                healthStatusText.textContent = `Aceptable, mejorable (${pct}%)`;
+                healthStatusText.className = "text-sm font-bold text-cyan-400";
+            } else {
+                healthStatusText.textContent = `Requiere mantenimiento (${pct}%)`;
+                healthStatusText.className = "text-sm font-bold text-amber-400";
+            }
+        }
+
+        healthChecks.forEach(chk => chk.addEventListener('change', updateHealthScore));
+
+        // Generador de Mensaje de WhatsApp
+        function buildWhatsappText() {
+            const name = clientName.value.trim() || "[Mi Nombre]";
+            const device = deviceType.value;
+            const service = serviceType.value;
+            const urgency = urgencyLevel.value;
+            const detail = problemDetail.value.trim();
+
+            let msg = `Hola *INFORMATICA VILLA ANGELA*! 👋\n`;
+            msg += `Soy *${name}* y necesito solicitar soporte técnico.\n\n`;
+            msg += `💻 *Equipo:* ${device}\n`;
+            msg += `🛠️ *Servicio:* ${service}\n`;
+            msg += `⏱️ *Modalidad:* ${urgency}`;
+            if (detail) {
+                msg += `\n📝 *Detalle:* ${detail}`;
+            }
+            msg += `\n\n¿Me podrían confirmar disponibilidad y presupuesto? ¡Gracias!`;
+            return msg;
+        }
+
+        function updateMessagePreview() {
+            messagePreview.textContent = buildWhatsappText();
+        }
+
+        [clientName, deviceType, serviceType, urgencyLevel, problemDetail].forEach(el => {
+            el.addEventListener('input', updateMessagePreview);
+            el.addEventListener('change', updateMessagePreview);
+        });
+
+        // Enviar a WhatsApp
+        whatsappForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!clientName.value.trim()) {
+                showToast("Por favor ingresá tu nombre antes de enviar.", "warning");
+                clientName.focus();
+                return;
+            }
+            const text = encodeURIComponent(buildWhatsappText());
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+            showToast("Abriendo WhatsApp con tu consulta lista...", "success");
+        });
+
+        // Copiar mensaje al portapapeles (usando execCommand por compatibilidad con iframes)
+        copyMsgBtn.addEventListener('click', () => {
+            const textToCopy = buildWhatsappText();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast("Mensaje copiado al portapapeles", "success");
+            } catch (err) {
+                showToast("No se pudo copiar automáticamente", "warning");
+            }
+            document.body.removeChild(tempInput);
+        });
+
+        // Sistema de notificación Toast
+        let toastTimeout;
+        function showToast(message, type = "success") {
+            const toastBox = document.getElementById('toastBox');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.textContent = message;
+            if (type === "warning") {
+                toastIcon.className = "fa-solid fa-triangle-exclamation text-amber-400 text-base";
+            } else {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
+            }
+
+            toastBox.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Inicialización
+        renderGuides();
+        updateMessagePreview();
+    </script>
+</body>
+</html>
